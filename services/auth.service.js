@@ -19,8 +19,9 @@ export async function loginService({ correo, clave }) {
   }
 
   const usuario = await buscarUsuarioPorCorreoBD(correoLimpio);
+  const passwordBD = usuario?.password ?? usuario?.clave;
 
-  if (!usuario || usuario.clave !== claveLimpia) {
+  if (!usuario || passwordBD !== claveLimpia) {
     const error = new Error('Credenciales inválidas.');
     error.status = 401;
     throw error;
